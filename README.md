@@ -16,6 +16,19 @@ of detected tumor regions with [`supervision`](https://github.com/roboflow/super
 
 ---
 
+## 🏗️ How It Works
+
+```mermaid
+flowchart LR
+    IMG["🧠 MRI image (b.jpg)"] --> API["Roboflow hosted model<br/>(confidence 40 · overlap 30)"]
+    API --> JSON["Detection JSON"]
+    JSON --> SAVE["main.py → annotated image (bb.jpg)"]
+    JSON --> SV["supervision.Detections"]
+    SV --> CNT["count.py → number of tumor regions"]
+```
+
+---
+
 ## 📁 Project Structure
 
 ```text
