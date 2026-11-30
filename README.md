@@ -1,4 +1,4 @@
-# 🧠 Brain Tumor Detection
+# 🧠 Brain Tumor Detection: flag tumors on brain MRI scans in a few lines of Python
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white" />
@@ -14,9 +14,33 @@ of detected tumor regions with [`supervision`](https://github.com/roboflow/super
 > ⚕️ **Disclaimer:** This is a learning/research project and **not** a medical device. It must
 > not be used for clinical diagnosis.
 
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+Reading MRI scans takes time and experience. This project shows how a ready-made object-detection model can look at a brain MRI and flag it when it sees a tumor, using only a few lines of Python. It is a compact, easy-to-follow example of calling a hosted vision model, saving the marked image and counting what was found.
+
+- **No training needed:** the model is already trained and hosted on Roboflow; you only need a free API key.
+- **Two small scripts:** `main.py` saves the marked image, `count.py` prints how many tumor regions were found.
+- **Example scans included:** try it right away on the sample MRI images in the repo.
+
+![From an MRI scan to a flagged result](docs/images/how_it_works_en.svg)
+
+## 👀 Example result
+
+Left: the original scan. Right: the same scan after the model, with the **BrainTumor** label drawn on it.
+
+| Original scan | Model output |
+|:---:|:---:|
+| <img src="Brain-Tumor-Detection/a.jpg" width="260" /> | <img src="Brain-Tumor-Detection/aa.jpg" width="260" /> |
+| <img src="Brain-Tumor-Detection/b.jpg" width="260" /> | <img src="Brain-Tumor-Detection/bb.jpg" width="260" /> |
+
 ---
 
 ## 🏗️ How It Works
+
+<details>
+<summary>Detailed flow</summary>
 
 ```mermaid
 flowchart LR
@@ -26,6 +50,8 @@ flowchart LR
     JSON --> SV["supervision.Detections"]
     SV --> CNT["count.py → number of tumor regions"]
 ```
+
+</details>
 
 ---
 
